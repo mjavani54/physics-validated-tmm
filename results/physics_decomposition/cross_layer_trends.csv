@@ -1,0 +1,10 @@
+metric,slope_per_layer,intercept,pearson_r,spearman_rho,first_layer_count,last_layer_count,percent_change_first_to_last,interpretation
+amplitude_to_squared_amplitude,-0.0013589634521531206,0.24553917462352412,-0.9997152407015805,-1.0,8,20,-6.983837767182535,descriptive across layer counts; not an inferential p-value
+exit_flux_normalization,-0.004613142501301344,0.42122573456041196,-0.9974550181595048,-1.0,8,20,-14.028211438987933,descriptive across layer counts; not an inferential p-value
+finite_last_layer_and_air_exit,-0.0014290241358652371,0.1945797704389716,-0.9726417750467531,-0.9642857142857145,8,20,-9.587046658302064,descriptive across layer counts; not an inferential p-value
+correct_SiO2_constant_index,0.00988105097006982,0.04494433844806496,0.990818991030365,1.0,8,20,104.87682126944745,descriptive across layer counts; not an inferential p-value
+material_dispersion,0.005031998239926677,0.23294178428528547,0.9090222455225688,1.0,8,20,27.20227905504347,descriptive across layer counts; not an inferential p-value
+legacy_amplitude_to_final_dispersive_power,0.002914124770594236,0.22306930213706425,0.8512398688422761,1.0,8,20,18.34460997473546,descriptive across layer counts; not an inferential p-value
+legacy_flux_power_to_final_dispersive_power,0.004253708606485965,0.26292665919113095,0.8982053691305513,1.0,8,20,21.012849479506297,descriptive across layer counts; not an inferential p-value
+legacy_last_layer_effect,0.0,0.0,nan,nan,8,20,nan,descriptive across layer counts; not an inferential p-value
+corrected_last_layer_effect,-8.853779354707622e-05,0.010579569490495055,-0.9733343942866712,-0.9642857142857145,8,20,-9.499270312976114,descriptive across layer counts; not an inferential p-value

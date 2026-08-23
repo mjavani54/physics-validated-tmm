@@ -10,6 +10,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 python -m unittest discover -s tests -v
+python analysis/verify_release.py
 ```
 
 ## Requirements for scientific changes

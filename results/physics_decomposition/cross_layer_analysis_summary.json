@@ -1,0 +1,49 @@
+{
+  "analysis": "cross-layer TMM physics audit and error decomposition",
+  "layer_counts": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "dataset_count": 7,
+  "warnings": [
+    "Designs at different layer counts are not treated as paired observations, even if the same random seed was used."
+  ],
+  "mixed_parity_allowed": false,
+  "strict_comparability_fields": {
+    "geometry": "air-(finite multilayer)-air",
+    "incidence": "normal",
+    "coherence": "coherent",
+    "n_incident": 1.0,
+    "n_substrate": 1.0,
+    "wavelength_min_nm": 430.0,
+    "wavelength_max_nm": 700.0,
+    "wavelength_step_nm": 1.0,
+    "material_model": "dispersive",
+    "thickness_source": "generated_independent_uniform"
+  },
+  "uncertainty": {
+    "method": "nonparametric block bootstrap of sample means",
+    "confidence": 0.95,
+    "requested_blocks": 200,
+    "replicates": 5000,
+    "seed": 20260822
+  },
+  "outputs": [
+    "dataset_audit.csv",
+    "cross_layer_metric_summary.csv",
+    "cross_layer_trends.csv",
+    "paper_tables.md",
+    "figure_incremental_corrections_vs_layers.png",
+    "figure_incremental_corrections_vs_layers.pdf",
+    "figure_cumulative_error_vs_layers.png",
+    "figure_cumulative_error_vs_layers.pdf",
+    "figure_last_layer_sensitivity_vs_layers.png",
+    "figure_last_layer_sensitivity_vs_layers.pdf"
+  ],
+  "scientific_note": "Cross-layer trends are descriptive because the number of layer counts is small. Confidence intervals quantify uncertainty across structures within each layer count, not uncertainty in a universal law of layer-count scaling."
+}

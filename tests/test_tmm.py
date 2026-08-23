@@ -9,7 +9,10 @@ import numpy as np
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PACKAGE_ROOT))
 
-from legacy_model import uploaded_matlab_normal_incidence
+from legacy_model import (
+    batch_uploaded_matlab_normal_incidence,
+    uploaded_matlab_normal_incidence,
+)
 from materials import alternating_indices, n_sio2_malitson, n_tio2_devore_ordinary
 from validated_tmm import (
     batch_coherent_normal_incidence,
@@ -86,6 +89,27 @@ class NumericalCrossChecks(unittest.TestCase):
             np.testing.assert_allclose(batch_r[sample], scalar.R, atol=2e-14)
             np.testing.assert_allclose(batch_t[sample], scalar.T, atol=2e-14)
             np.testing.assert_allclose(batch_a[sample], scalar.A, atol=2e-14)
+
+    def test_legacy_batch_matches_scalar(self) -> None:
+        batch = np.stack([self.thickness, self.thickness + 0.7])
+        vectorized = batch_uploaded_matlab_normal_incidence(self.wavelength, batch)
+        for sample in range(batch.shape[0]):
+            scalar = uploaded_matlab_normal_incidence(self.wavelength, batch[sample])
+            np.testing.assert_allclose(
+                vectorized.amplitude[sample], scalar.amplitude, rtol=2e-14, atol=2e-14
+            )
+            np.testing.assert_allclose(
+                vectorized.amplitude_squared[sample],
+                scalar.amplitude_squared,
+                rtol=2e-14,
+                atol=2e-14,
+            )
+            np.testing.assert_allclose(
+                vectorized.flux_normalized_power[sample],
+                scalar.flux_normalized_power,
+                rtol=2e-14,
+                atol=2e-14,
+            )
 
     def test_absorbing_film_has_positive_absorptance(self) -> None:
         result = coherent_normal_incidence(

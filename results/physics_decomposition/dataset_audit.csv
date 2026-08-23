@@ -1,0 +1,8 @@
+layers,generated_samples,decomposition_samples,thickness_min_nm_observed,thickness_max_nm_observed,wavelength_min_nm,wavelength_max_nm,wavelength_step_nm,material_model,seed,first_material,last_material,energy_residual,dataset_directory
+8,50000,50000,30.00004768371582,70.0,430.0,700.0,1.0,dispersive,20260820,SiO2,TiO2,2.9802324275074454e-08,corrected_random_N08_50000samples_d30to70nm
+10,50000,50000,30.00004768371582,70.0,430.0,700.0,1.0,dispersive,20260820,SiO2,TiO2,2.980232549631978e-08,corrected_random_N10_50000samples_d30to70nm
+12,50000,50000,30.000017166137695,70.0,430.0,700.0,1.0,dispersive,20260820,SiO2,TiO2,2.9802326495520504e-08,corrected_random_N12_50000samples_d30to70nm
+14,50000,50000,30.000017166137695,70.0,430.0,700.0,1.0,dispersive,20260820,SiO2,TiO2,2.980232871596655e-08,corrected_random_N14_50000samples_d30to70nm
+16,50000,50000,30.000017166137695,70.0,430.0,700.0,1.0,dispersive,20260820,SiO2,TiO2,2.9802330603345695e-08,corrected_random_N16_50000samples_d30to70nm
+18,50000,50000,30.000017166137695,70.0,430.0,700.0,1.0,dispersive,20260820,SiO2,TiO2,2.9802342815798966e-08,corrected_random_N18_50000samples_d30to70nm
+20,200000,50000,30.000017166137695,70.0,430.0,700.0,1.0,dispersive,20260820,SiO2,TiO2,2.9802345924423435e-08,corrected_random_N20_200000samples_d30to70nm

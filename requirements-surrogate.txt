@@ -1,0 +1,3 @@
+# Install the CUDA build selected for your driver from
+# https://pytorch.org/get-started/locally/ before using this convenience file.
+torch>=2.2

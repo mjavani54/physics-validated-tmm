@@ -1,0 +1,15 @@
+layers,label,label_short,peak_wavelength_nm,peak_rmse_vs_corrected_mean,minimum_rmse_vs_corrected_mean
+8,stage0_legacy_amplitude,Legacy amplitude,489.0,0.30264131463258864,0.15902231371998027
+8,stage5_corrected_dispersive_power,Corrected power,430.0,0.009266397471799043,0.003966079392251057
+10,stage0_legacy_amplitude,Legacy amplitude,491.0,0.338084631928527,0.20013437479697876
+10,stage5_corrected_dispersive_power,Corrected power,430.0,0.01489454345356361,0.00643725911325672
+12,stage0_legacy_amplitude,Legacy amplitude,485.0,0.3402201888775643,0.1785738937883777
+12,stage5_corrected_dispersive_power,Corrected power,430.0,0.020300323309198908,0.010235133192274665
+14,stage0_legacy_amplitude,Legacy amplitude,492.0,0.3301456131078301,0.20855051289406945
+14,stage5_corrected_dispersive_power,Corrected power,430.0,0.02711778211273942,0.01329360324434764
+16,stage0_legacy_amplitude,Legacy amplitude,501.0,0.32542532687490655,0.21369294683621454
+16,stage5_corrected_dispersive_power,Corrected power,430.0,0.03515596108901912,0.018190326151652458
+18,stage0_legacy_amplitude,Legacy amplitude,521.0,0.3289762890162272,0.1913278572360959
+18,stage5_corrected_dispersive_power,Corrected power,521.0,0.04341843839243339,0.018484439091270826
+20,stage0_legacy_amplitude,Legacy amplitude,520.0,0.3222693176778721,0.17786361955476365
+20,stage5_corrected_dispersive_power,Corrected power,514.0,0.054852978906793345,0.020220746881432217

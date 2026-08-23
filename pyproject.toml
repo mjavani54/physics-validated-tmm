@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "physics-validated-tmm"
-version = "1.0.0"
+version = "1.3.0"
 description = "Validated transfer-matrix datasets and error decomposition for finite SiO2/TiO2 multilayers"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -31,21 +31,39 @@ classifiers = [
 ]
 dependencies = [
   "numpy>=1.24",
+  "matplotlib>=3.7",
+  "tomli>=2; python_version < '3.11'",
 ]
+
+[project.optional-dependencies]
+surrogate = ["torch>=2.2"]
+paper = ["scipy>=1.10"]
+all = ["scipy>=1.10", "torch>=2.2"]
 
 [project.scripts]
 run-tmm-study = "run_tmm_study:main"
 generate-tmm-dataset = "generate_dataset:main"
 tmm-error-decomposition = "error_decomposition:main"
+analyze-tmm-study = "analyze_multilayer_study:main"
+prepare-surrogate-labels = "prepare_surrogate_labels:main"
+train-tmm-surrogate = "train_surrogate:main"
+run-surrogate-matrix = "run_surrogate_matrix:main"
+aggregate-surrogate-results = "aggregate_surrogate_results:main"
 
 [tool.setuptools]
 py-modules = [
   "csv_export",
+  "analyze_multilayer_study",
   "error_decomposition",
   "generate_dataset",
   "legacy_model",
   "materials",
+  "prepare_surrogate_labels",
   "run_tmm_study",
+  "run_surrogate_matrix",
+  "surrogate_common",
+  "train_surrogate",
+  "aggregate_surrogate_results",
   "validated_tmm",
 ]
 

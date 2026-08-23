@@ -1,120 +1,93 @@
 # Validation report
 
-Validation date: 2026-08-22
+Validation date: 2026-08-23  
+Release: 1.3.0
 
-## Solver checks
+## Local release checks
 
-`python -m unittest discover -s tests -v` completed with **13/13 tests
-passing**.  The suite covers:
-
-- empty air–air stack;
-- bare air–glass Fresnel interface;
-- quarter-wave antireflection condition;
-- agreement of characteristic matrices with an independent Fresnel recursion;
-- lossless energy conservation;
-- batch/scalar numerical agreement;
-- positive absorptance for a passive lossy film;
-- legacy inert-last-layer and corrected active-last-layer behavior;
-- Malitson reference index and DeVore wavelength-range guard;
-- legacy CSV orientation/unit conversion and seeded source-sample selection;
-- rejection of a source design file whose layer count does not match the run;
-- chunked CSV export, samples-as-rows orientation, numerical round-trip, and
-  SHA-256 manifest entries.
-
-The one-command runner was also exercised in both supported modes:
-
-- random mode: 20 samples, four layers;
-- paired mode: 20 seeded samples selected from a legacy-style eight-by-40 CSV
-  stored in metres with samples in columns.
-
-Both workflows completed generation, shape/finite-value checks, split creation,
-energy checks, and error decomposition.  The paired output preserved the source
-column identifiers in `source_sample_index.npy`.
-
-The revised five-input random workflow was additionally exercised as:
+The following commands completed successfully in the release workspace:
 
 ```bash
-python run_tmm_study.py \
-  --layers 8 \
-  --samples 25 \
-  --min-thickness 32 \
-  --max-thickness 68 \
-  --decomposition-samples 10
+python -m unittest discover -s tests -v
+python analysis/verify_release.py
+python analysis/reproduce_paper_figures.py --formats png --dpi 100
+python -m pip wheel . --no-deps
 ```
 
-It created 25 independent eight-layer structures in the requested thickness
-interval, evaluated 271 wavelengths, exported all five CSV files, and completed
-the decomposition on exactly 10 structures.  The largest stored energy-balance
-residual was `2.9802322387695312e-08`; this is consistent with the dataset's
-float32 storage.  The CSVs reproduced the source arrays within their written
-decimal precision, and `workflow_summary.json` recorded their shapes, hashes,
-sizes, and row orientation.
+The unit suite passed **25/25 tests**. The result verifier confirmed package and
+citation versions, every physics-manifest hash and size, the repository-level
+result checksums, the final surrogate audit, and the absence of tracked
+machine-specific paths. Figure regeneration produced all nine expected PNG
+files. A wheel was built as `physics_validated_tmm-1.3.0-py3-none-any.whl`; its
+metadata contained all eight console entry points.
 
-## Repository-package checks
+A 12-structure, four-layer command-line smoke study also completed with a
+31–69 nm design interval and five decomposition structures. It produced design,
+reflection, transmission, wavelength, and split CSV exports. The response shape
+was `(12, 271)`, all stored values were finite, and the maximum float32
+energy-balance residual was `2.980e-08`.
 
-The GitHub-ready release was installed in a clean virtual environment using its
-`pyproject.toml`. All three console entry points were resolved:
+GitHub Actions is configured to repeat the 25 tests on Python 3.10–3.13 and to
+verify the tracked paper results and regenerate figures on Python 3.12. A local
+test does not imply that the remote workflow has already run; its status should
+be checked after upload.
 
-- `run-tmm-study`;
-- `generate-tmm-dataset`;
-- `tmm-error-decomposition`.
+## Solver coverage
 
-The installed `run-tmm-study` command completed a 12-sample, four-layer random
-study using a 31–69 nm thickness interval and five decomposition samples. The
-audit confirmed the design and response shapes, requested thickness bounds,
-five-file CSV manifest, and decomposition output. A standard, non-editable
-Python wheel was also built successfully. `CITATION.cff` and the GitHub Actions
-workflow both passed YAML parsing.
+The tests cover:
 
-When a wheel is installed without the repository's full `tests/` directory,
-the main command runs embedded Fresnel-interface, energy-conservation, and
-independent-recursion checks rather than silently reporting an empty test suite.
+- empty air–air and bare Fresnel interfaces;
+- a quarter-wave antireflection layer;
+- agreement between characteristic matrices and an independent Fresnel
+  recursion;
+- lossless energy conservation and passive-film absorption;
+- batch/scalar and legacy vectorized/scalar agreement;
+- Malitson reference values and the DeVore wavelength-range guard;
+- the legacy inert final thickness and corrected finite-stack sensitivity;
+- source-design orientation, unit conversion, seeding, and layer-count checks;
+- chunked CSV round trips and SHA-256 manifest entries;
+- cross-layer discovery, comparability checks, bootstrap outputs, and parity
+  rejection;
+- matched surrogate labels, exact signed-cross-term MSE closure, matrix dry
+  runs, NumPy integration compatibility, and replicate aggregation;
+- release result manifests, audit invariants, metadata, and private-path checks.
 
-The repository workflow is configured to repeat the unit tests and a command-
-line smoke study on Python 3.10, 3.11, 3.12, and 3.13. These jobs will run on
-GitHub after the repository is uploaded; local validation does not claim that a
-remote GitHub Actions run has already occurred.
+## Final physics-decomposition audit
 
-For a generated 100-sample, eight-layer lossless smoke dataset, the largest
-double-precision residual in `R + T + A = 1` was
-`1.1102230246251565e-16`.
+The compact physics results contain even layer counts N = 8, 10, 12, 14, 16,
+18, and 20. N = 8–18 use 50,000 generated and 50,000 decomposition structures;
+N = 20 uses 200,000 generated and 50,000 decomposition structures. All datasets
+share the air–finite-multilayer–air geometry, 430–700 nm grid, dispersive
+material model, 30–70 nm independent uniform thickness sampling, and seed
+`20260820`.
 
-## Regression against the uploaded dataset
+The analysis manifest verifies three tables, two JSON/Markdown files, and three
+figures in PNG and PDF. Its documented warning is methodological rather than a
+failure: structures at different layer counts are not paired observations.
 
-The Python legacy emulator was evaluated for the first structure in
-`SiO2_TiO2_8_layer_50K_200_points_DS.csv` on the exact 250–1050 THz MATLAB
-frequency grid and compared with the corresponding uploaded response column.
+## Final surrogate-matrix audit
 
-- maximum absolute difference: `8.3828755e-06`
-- spectral RMSE: `3.4800494e-06`
+The supplied final analysis reports:
 
-This is consistent with decimal truncation in the stored CSV and confirms that
-the legacy emulator captures the uploaded MATLAB response.
+- 70/70 parsed and complete jobs;
+- no logged warnings, tracebacks, or audit issues;
+- maximum absolute exact-MSE closure residual of `2.776e-17`;
+- 39/70 jobs satisfying the practical plateau criterion;
+- identical target, design, split, selected-index, software, GPU, and
+  controlled-protocol provenance within each layer count;
+- all 35 paired seed-by-layer comparisons favoring corrected power labels;
+- corrected-physics error reduction ranging from 85.87% to 97.75% across layer
+  counts.
 
-## Initial error-decomposition pilot on thesis designs
+The GPU training itself was not repeated in this packaging environment. The
+release validation audits the supplied 70-job outputs, provenance, identities,
+and compact tables; it does not claim an independent second training run.
 
-The pilot used 1,000 seeded samples selected from the uploaded eight-layer
-design set, evaluated from 430 to 700 nm in 1 nm steps.  Values below are the
-mean per-spectrum RMSE between consecutive response definitions:
+## Interpretation boundary
 
-| Correction | Mean RMSE |
-| --- | ---: |
-| field amplitude → squared amplitude | 0.23459 |
-| squared amplitude → exit-flux-normalized power | 0.38397 |
-| semi-infinite last material → finite last layer plus air exit | 0.18427 |
-| legacy silica interpretation → corrected constant silica index | 0.11459 |
-| constant indices → wavelength-dependent indices | 0.25601 |
-
-The cumulative mean RMSE between the uploaded amplitude definition and the final
-dispersive air–multilayer–air power transmittance was `0.23196`.  Cumulative and
-incremental values are not additive because spectral changes can partially
-cancel.
-
-A +1 nm perturbation of the last layer produced:
-
-- legacy mean spectral RMSE: exactly `0.0`;
-- corrected mean spectral RMSE: `0.009783`;
-- corrected maximum spectral RMSE in the pilot: `0.016226`.
-
-These pilot values are sufficiently large to justify a full paired analysis
-across all seven multilayer datasets.  They are not yet final paper statistics.
+These checks validate the mathematics, implementation, internal provenance,
+and consequences of the compared label definitions under the documented TMM
+assumptions. They do not provide Lumerical, FDTD, FEM, fabrication, or
+experimental validation. The selected bulk material models may not represent a
+particular deposited TiO2/SiO2 stack without independent optical-constant or
+device measurements.

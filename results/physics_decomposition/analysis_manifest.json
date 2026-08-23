@@ -1,0 +1,46 @@
+{
+  "cross_layer_analysis_summary.json": {
+    "sha256": "39b7c0fcb8933bc78bab8ca0fd9716868d4f83f0228887c0237f50a3221269dc",
+    "size_bytes": 1589
+  },
+  "cross_layer_metric_summary.csv": {
+    "sha256": "22e5807bc2a3e270611fab5be9d3c35056a182997cef53998c1093dfa33afa52",
+    "size_bytes": 17004
+  },
+  "cross_layer_trends.csv": {
+    "sha256": "90a6faa83d231e40d3b11ec8d4bd0c7880e4c17235013ed19ff57d009cc75499",
+    "size_bytes": 1730
+  },
+  "dataset_audit.csv": {
+    "sha256": "73650d287fb27d34e3935a11435c1be9934506183a1d2695b577290cef47f1bc",
+    "size_bytes": 1299
+  },
+  "figure_cumulative_error_vs_layers.pdf": {
+    "sha256": "0934a85e84816120c86a4d2d86171a3f7be24beee9fa4ef0a1e5acc417eba60d",
+    "size_bytes": 18006
+  },
+  "figure_cumulative_error_vs_layers.png": {
+    "sha256": "1b223c2c65c5be3336ac02c338be75ed2227b6bff7b0ef1e19a857ae9f76a9a3",
+    "size_bytes": 132589
+  },
+  "figure_incremental_corrections_vs_layers.pdf": {
+    "sha256": "a3f99389b0ef82e4792654da71bc39b61c2b7e9a1446f357e9db79187f5beeca",
+    "size_bytes": 21037
+  },
+  "figure_incremental_corrections_vs_layers.png": {
+    "sha256": "b408698e9a6a842937f3ededbcbce107cd7869fb58e8c2c1c275a747f3eb9770",
+    "size_bytes": 163125
+  },
+  "figure_last_layer_sensitivity_vs_layers.pdf": {
+    "sha256": "0761ec645ed420fd03f6feb82ef6a4dbf138a4c5385b08b93ba4721f682e160d",
+    "size_bytes": 15563
+  },
+  "figure_last_layer_sensitivity_vs_layers.png": {
+    "sha256": "696fc31ebbbe72c4ccc028dd4aeb679f29d8fc6318a16ee3ecd9febf38317a4e",
+    "size_bytes": 91100
+  },
+  "paper_tables.md": {
+    "sha256": "570f3d41581422410dc7f090fd1632291c18454d53061d1795ec9fe31b43ff7a",
+    "size_bytes": 2595
+  }
+}
